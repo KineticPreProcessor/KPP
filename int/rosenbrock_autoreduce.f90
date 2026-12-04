@@ -636,8 +636,8 @@ CONTAINS !  SUBROUTINES internal to Rosenbrock
 
 !~~~> Time loop begins below
 
-TimeLoop: DO WHILE ( (Direction > 0).AND.((T-Tend)+Roundoff <= ZERO) &
-       .OR. (Direction < 0).AND.((Tend-T)+Roundoff <= ZERO) )
+TimeLoop: DO WHILE ( (Direction > 0).AND.(Tend - T > Roundoff * MAX(ONE, ABS(Tend))) &
+       .OR. (Direction < 0).AND.(T - Tend > Roundoff * MAX(ONE, ABS(Tend))) )
 
    IF ( ISTATUS(Nstp) > Max_no_steps ) THEN  ! Too many steps
       CALL ros_ErrorMsg(-6,T,H,IERR)
@@ -864,8 +864,8 @@ Stage: DO istage = 1, ros_S
 
 !~~~> Time loop begins below
 
-TimeLoop: DO WHILE ( (Direction > 0).AND.((T-Tend)+Roundoff <= ZERO) &
-       .OR. (Direction < 0).AND.((Tend-T)+Roundoff <= ZERO) )
+TimeLoop: DO WHILE ( (Direction > 0).AND.(Tend - T > Roundoff * MAX(ONE, ABS(Tend))) &
+       .OR. (Direction < 0).AND.(T - Tend > Roundoff * MAX(ONE, ABS(Tend))) )
 
    IF ( ISTATUS(Nstp) > Max_no_steps ) THEN  ! Too many steps
       CALL ros_ErrorMsg(-6,T,H,IERR)
@@ -1317,8 +1317,8 @@ Stage: DO istage = 1, ros_S
 
 !~~~> Time loop begins below
 
-TimeLoop: DO WHILE ( (Direction > 0).AND.((T-Tend)+Roundoff <= ZERO) &
-       .OR. (Direction < 0).AND.((Tend-T)+Roundoff <= ZERO) )
+TimeLoop: DO WHILE ( (Direction > 0).AND.(Tend - T > Roundoff * MAX(ONE, ABS(Tend))) &
+       .OR. (Direction < 0).AND.(T - Tend > Roundoff * MAX(ONE, ABS(Tend))) )
 
    IF ( ISTATUS(Nstp) > Max_no_steps ) THEN  ! Too many steps
       CALL ros_ErrorMsg(-6,T,H,IERR)
